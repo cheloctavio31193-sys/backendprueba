@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class AuthController extends Controller
+{
+    public function funRegister(Request $request)
+    {
+        //validaciones
+        $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|string|min:6',
+        ]);
+        //guardar en base de datos
+        $usuario = new User();
+        $usuario->name = $request->name;
+        $usuario->email = $request->email;
+        $usuario->password = bcrypt($request->password);
+        $usuario->save();
+
+        return response()->json([
+            'message' => 'Usuario resgitrado correctamente',
+            'user' => $usuario,
+        ]);
+    }
+
+    public function funLogin(Request $request)
+    {
+        //validar
+        $credenciales = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+        //verificar autenticacin
+        if (!Auth::attempt($credenciales)) 
+            return response()->json(
+                [
+                    'message' => 'Credenciales Incorrectas',
+                ],
+                401,
+            );
+        
+        //generar token
+        $token = $request->user()->createToken('tokenauth')->plainTextToken;
+        //responder con el token
+        
+        return response()->json([
+            'access_token' => $token,
+            'usuario' => $request->user(),
+        ]);
+    
+    }
+}
+
