@@ -1,0 +1,32 @@
+### Listar
+GET http://127.0.0.1:8000/api/usuario
+Authorization: Bearer 7|3hWpZGljnPcWbgI9qe1cixuZmD8toAAdeN9zIhha3f195843
+Accept: application/json
+
+### Guardar
+POST http://127.0.0.1:8000/api/usuario
+Authorization: Bearer 1|G3xJ38L6DzeYrnxefX81e76unrVCASBeICvUZRKV2ffa4f14
+Content-Type: application/json
+
+{
+    "name": "usuario2",
+    "email": "usuario2@example.com",
+    "password": "password123"
+}
+
+### Mostrar
+GET  http://127.0.0.1:8000/api/usuario/1
+Authorization: Bearer 7|3hWpZGljnPcWbgI9qe1cixuZmD8toAAdeN9zIhha3f195843
+
+### Modificar
+PUT   http://127.0.0.1:8000/api/usuario/2
+Authorization: Bearer 1|G3xJ38L6DzeYrnxefX81e76unrVCASBeICvUZRKV2ffa4f14
+Content-Type: application/json
+
+{
+    "name": "usuario2",
+    "email": "usuario2@mail.com"
+}
+
+###delete
+DELETE http://127.0.0.1:8000/api/usuario/2

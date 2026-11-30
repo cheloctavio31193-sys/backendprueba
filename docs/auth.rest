@@ -1,0 +1,25 @@
+POST http://localhost:8000/api/v1/auth/register
+Content-Type: application/json
+
+{
+    "name": "admin",
+    "email": "admin@mail.com",
+    "password": "admin123"
+}
+### login
+POST http://localhost:8000/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@mail.com",
+    "password": "admin123"
+}
+
+### profile
+GET http://localhost:8000/api/v1/auth/profile
+Accept: application/json
+Authorization: Bearer 4|36nhzqy1L4bGbhQZDxEvy9vs1SOy10RYbZKPQZbp7f0ad153
+### logout
+POST http://localhost:8000/api/v1/auth/logout
+Content-Type: application/json
+Authorization: Bearer 4|36nhzqy1L4bGbhQZDxEvy9vs1SOy10RYbZKPQZbp7f0ad1530

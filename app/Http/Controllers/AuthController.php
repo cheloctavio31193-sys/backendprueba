@@ -37,23 +37,33 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
         //verificar autenticacin
-        if (!Auth::attempt($credenciales)) 
+        if (!Auth::attempt($credenciales))
             return response()->json(
                 [
                     'message' => 'Credenciales Incorrectas',
                 ],
                 401,
             );
-        
+
         //generar token
-        $token = $request->user()->createToken('tokenauth')->plainTextToken;
+        $token = $request->user()->createToken('TokenAuth')->plainTextToken;
         //responder con el token
-        
+
         return response()->json([
             'access_token' => $token,
             'usuario' => $request->user(),
         ]);
-    
+    }
+    public function funProfile(request $request)
+    {
+        return response()->json($request->user());
+    }
+
+    public function funLogout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+        return response()->json([
+            'message' => 'Cierre de sesion exitoso',
+        ]);
     }
 }
-

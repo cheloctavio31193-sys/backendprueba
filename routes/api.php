@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\RoleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -8,5 +10,22 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::post("/v1/auth/register", [AuthController::class, "funRegister"]);
-Route::post("/v1/auth/login", [AuthController::class, "funLogin"]);
+
+Route::prefix('/v1/auth')->group(function () {
+    Route::post("register", [AuthController::class, "funRegister"]);
+    Route::post("login", [AuthController::class, "funLogin"]);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get("profile", [AuthController::class, "funProfile"]);
+        Route::post("logout", [AuthController::class, "funLogout"]);
+    });
+});
+
+
+Route::middleware('auth:sanctum')->group(function () {
+
+    //CRUD de usuarios
+    Route::apiResource("/usuario", UsuarioController::class);
+});
+Route::apiResource("/role", RoleController::class);
+Route::get("/test", function () {})->name('login');
